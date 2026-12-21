@@ -79,10 +79,28 @@ Use server-rendered JSON-LD in `<head>` with a single `@context` and linked `@id
       "inLanguage": "en-US",
       "isPartOf": { "@id": "https://www.example.com/#website" },
       "about": { "@id": "https://www.example.com/#organization" },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", ".editorial-summary", ".faq-question", ".faq-answer"]
+      },
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://www.example.com/og-image.png"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.example.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Example question rendered on the page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Exact concise answer matching visible page FAQ text."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",

@@ -55,6 +55,32 @@ class TestSimpleSEO(unittest.TestCase):
         self.assertEqual(res["jsonld"]["deprecated_types"], ["HowTo"])
         self.assertEqual(res["images_missing_dimensions"], ["/hero.webp"])
 
+    def test_audit_html_detects_nested_aeo_signals(self) -> None:
+        html = """<!doctype html><html lang="en"><head>
+        <title>Example Brand | Web Studio</title>
+        <meta name="description" content="Fast web development services." />
+        <link rel="canonical" href="https://www.example.com/" />
+        <script type="application/ld+json">{
+          "@context":"https://schema.org",
+          "@graph":[
+            {"@type":"WebPage","name":"Home","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1"]}},
+            {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What?","acceptedAnswer":{"@type":"Answer","text":"Yes."}}]},
+            {"@type":"OfferCatalog","name":"Offers"},
+            {"@type":"SiteNavigationElement","name":"Services","url":"https://www.example.com/services/"}
+          ]
+        }</script>
+        </head><body><h1>Hello</h1></body></html>""".encode("utf-8")
+        res = simpleseo_audit.audit_html(html, "https://www.example.com/", {})
+        self.assertEqual(
+            res["jsonld"]["aeo_signals"],
+            {
+                "speakable": True,
+                "faq_page": True,
+                "offer_catalog": True,
+                "site_navigation": True,
+            },
+        )
+
     def test_indexnow_key_creation_reuses_valid_key(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             pub = Path(tmp)

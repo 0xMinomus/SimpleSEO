@@ -5,7 +5,7 @@
     <img src=".github/simpleseo-wordmark-dark.png" alt="/simpleseo" width="520" />
   </picture>
 
-  <h1>SimpleSEO: One Skill Call from Deployed URL to Google-Ranked &amp; AI-Cited</h1>
+  <h1>SimpleSEO: One Skill Call for SEO, GEO &amp; AEO from Live URL to Ranked &amp; AI-Cited</h1>
 </div>
 
 ---
@@ -61,7 +61,7 @@
 
 Most SEO tools stop at dumping a list of warnings that you still have to fix manually. **SimpleSEO** is a single, universal SEO skill pack built for **any AI coding agent** (Oh My Pi, OpenAI Codex, Claude Code, Cursor, Gemini CLI, OpenCode, Cline, Kimi Code, Windsurf, and GitHub Copilot).
 
-Call `/simpleseo` once, confirm two quick checkpoints, and let your agent audit your live site, repair technical bottlenecks in code, build Sitelinks and Schema.org architecture, open access for AI answer engines, submit sitemaps to Google Search Console and IndexNow, verify everything against live Lighthouse/PageSpeed scores, and hand you a complete `PASS/FAIL` report.
+Call `/simpleseo` once, confirm two quick checkpoints (including **Zero-Copy Mode** when visible website text must stay untouched), and let your agent audit your live site, repair technical bottlenecks in code, build Sitelinks, Answer Engine (`FAQPage`, `SpeakableSpecification`), and Schema.org architecture, open access for AI search & answer engines, submit sitemaps to Google Search Console and IndexNow, verify everything against live Lighthouse/PageSpeed scores, and hand you a complete `PASS/FAIL` report.
 
 ## Prerequisites
 
@@ -99,9 +99,9 @@ All 9 sub-skills live inside one package so you never have to chain separate plu
 | # | Sub-Skill | What It Handles | Benefit to Your Website |
 |---|---|---|---|
 | 1 | **Technical & Crawl Architecture** | Aligns canonicals across config/HTML/sitemap/JSON-LD, redirects `/sitemap.xml` to `/sitemap-index.xml`, enforces RFC 9309 `robots.txt`, adds security & immutable cache headers, and ships a `noindex` `404` page. | Crawlers index the exact canonical host with zero redirect loops, 404 traps, or wasted crawl budget. |
-| 2 | **Structured Data & Schema.org** | Emits server-rendered JSON-LD `@graph` (`ProfessionalService` / `LocalBusiness` / `Organization`, `WebSite`, `WebPage`, `BreadcrumbList`, `SiteNavigationElement`, `OfferCatalog`, `Product`, `FAQPage`) with zero deprecated types. | Qualifies your pages for rich results, accurate entity recognition, and clean pricing/service parsing. |
-| 3 | **On-Page, Sitelinks & Social Cards** | Optimizes titles and meta descriptions, adds `hreflang`, creates intent-driven sub-pages linked cleanly from footer/nav, and updates `1200x630` Open Graph & Twitter share cards. | Higher search CTR, multi-link Google Sitelinks under your brand, and clean social previews. |
-| 4 | **AI Search & Agent Readiness (GEO)** | Allows explicit crawl access for `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `PerplexityBot`, and `Google-Extended`; creates `llms.txt` and `/.well-known/ai-catalog.json` (ARD v1.0); structures direct answer blocks. | Makes your brand crawlable, understood, and cited by ChatGPT Search, Perplexity, Claude, and Google AI Overviews. |
+| 2 | **Structured Data, Schema.org & AEO** | Emits server-rendered JSON-LD `@graph` (`ProfessionalService` / `LocalBusiness` / `LodgingBusiness` / `Organization`, `WebSite`, `WebPage` with `SpeakableSpecification`, `BreadcrumbList`, `SiteNavigationElement`, `OfferCatalog`, `Product`, `FAQPage`) with zero deprecated types. | Qualifies your pages for rich results, AI Overview & voice answer extraction, accurate entity recognition, and zero copy edits. |
+| 3 | **On-Page, Sitelinks & Social Cards** | Optimizes metadata and `hreflang`, updates `1200x630` Open Graph & Twitter share cards, and (when copy edits are allowed) creates intent-driven sub-pages linked cleanly from footer/nav. | Higher search CTR, multi-link Google Sitelinks under your brand, and clean social previews without altering client-locked copy in Zero-Copy Mode. |
+| 4 | **AI Search (GEO) & Answer Readiness (AEO)** | Allows explicit crawl access for `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `PerplexityBot`, and `Google-Extended`; creates `llms.txt` (with offers & FAQ Q&A) and `/.well-known/ai-catalog.json` (ARD v1.0). | Makes your brand crawlable, understood, and cited with direct answers by ChatGPT Search, Perplexity, Claude, and Google AI Overviews. |
 | 5 | **Core Web Vitals & Image SEO** | Adds LCP `<link rel="preload">` + `fetchpriority="high"`, explicit `width` and `height` on every `<img>`, lazy loading below the fold, and proper `alt` / `role="presentation"` markup. | Locks `CLS = 0`, boosts mobile speed, and targets 100/100 Accessibility. |
 | 6 | **Search Engine Submission (GSC + IndexNow)** | Verifies GSC Domain property via DNS `TXT`, cleans stale CMS sitemaps, submits live `sitemap-index.xml`, runs Live URL Test + Request Indexing, and pings `api.indexnow.org`. | Accelerates indexing across both Google and Bing/Copilot/ChatGPT Search from weeks to hours. |
 | 7 | **Local SEO, E-E-A-T & Off-Page Plan** | Adds `geo.region`, `geo.placename`, and `areaServed`, checks real trust/contact signals without fake claims, and maps out Google Business Profile, backlinks, and brand mentions. | Improves local map pack visibility and teaches AI models to recommend your exact brand. |

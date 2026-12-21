@@ -1,6 +1,8 @@
 # Sub-Skill 03: On-Page SEO, Sitelinks & Social Cards
 
-Focus: Structure pages, headings, metadata, and internal links so single-page or small sites earn multi-link Google Sitelinks and rank for high-intent commercial keywords.
+Focus: Structure pages, headings, metadata, and internal links so single-page or multi-page sites earn multi-link Google Sitelinks and rank for high-intent commercial keywords.
+
+> **Zero-Copy Preservation Rule:** If Zero-Copy Mode is active, do NOT alter visible `<h1-h3>` copy, body text, navigation labels, or add unrequested visible pages. Apply improvements strictly via `<head>` metadata (`title`/`meta` only if non-visible and approved, `canonical`, `hreflang`, `og:*`, `twitter:*`), JSON-LD `SiteNavigationElement`/`BreadcrumbList`, and social preview image sizing.
 
 ## Checks & Fixes
 

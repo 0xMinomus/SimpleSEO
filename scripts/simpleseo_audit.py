@@ -229,8 +229,9 @@ def inspect_jsonld(blocks: list[str]) -> dict[str, Any]:
             parsed_types.append(t)
             if t in DEPRECATED_SCHEMA_TYPES:
                 deprecated.append(t)
-        if "@graph" in node:
-            walk(node["@graph"])
+        for val in node.values():
+            if isinstance(val, (dict, list)):
+                walk(val)
 
     for idx, block in enumerate(blocks):
         try:
@@ -241,10 +242,20 @@ def inspect_jsonld(blocks: list[str]) -> dict[str, Any]:
         except Exception as exc:
             errors.append(f"Block #{idx} invalid JSON: {exc}")
 
+    unique_types = list(dict.fromkeys(parsed_types))
+    type_set = set(unique_types)
+    aeo_signals = {
+        "speakable": "SpeakableSpecification" in type_set,
+        "faq_page": "FAQPage" in type_set,
+        "offer_catalog": "OfferCatalog" in type_set or "Offer" in type_set,
+        "site_navigation": "SiteNavigationElement" in type_set,
+    }
+
     return {
         "block_count": len(blocks),
-        "types": parsed_types,
+        "types": unique_types,
         "deprecated_types": sorted(set(deprecated)),
+        "aeo_signals": aeo_signals,
         "errors": errors,
     }
 
@@ -404,6 +415,7 @@ def format_markdown(report: dict[str, Any]) -> str:
         f"- **HTML Size**: `{round(page.get('html_bytes', 0) / 1024, 1)} KB` (Under 2 MB cap: `{page.get('within_2mb_googlebot_cap')}`)",
         f"- **Images**: `{page.get('image_count')}` total, `{len(page.get('images_missing_dimensions', []))}` missing width/height, `{len(page.get('images_missing_alt', []))}` missing alt",
         f"- **JSON-LD Types**: `{page.get('jsonld', {}).get('types', [])}` (Deprecated: `{page.get('jsonld', {}).get('deprecated_types', [])}`, Errors: `{page.get('jsonld', {}).get('errors', [])}`)",
+        f"- **AEO Signals**: `{page.get('jsonld', {}).get('aeo_signals', {})}`",
         f"- **404 Status Check**: HTTP `{report.get('not_found_status')}` (Proper 404: `{report.get('proper_404')}`)",
         "",
         "## Crawl, Sitemaps & AI Readiness",

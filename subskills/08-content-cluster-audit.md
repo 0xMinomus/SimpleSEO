@@ -2,6 +2,8 @@
 
 Focus: Ensure every landing page satisfies real search intent, avoids keyword cannibalization, and stays scannable for both humans and LLMs.
 
+> **Zero-Copy Preservation Rule:** When Zero-Copy Mode is active, run Sub-Skill 08 as **audit-only**: flag any heading, thin-content, or cannibalization observations in the final report without modifying visible UI copy.
+
 ## Checks
 
 1. **Intent Mapping (1 Primary Intent per URL)**
